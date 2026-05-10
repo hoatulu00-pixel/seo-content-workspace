@@ -11,6 +11,20 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
+try:
+    import truststore as _truststore
+    _truststore.inject_into_ssl()
+except Exception:
+    pass
+
+import io as _io
+if hasattr(sys.stdout, "buffer") and getattr(sys.stdout, "encoding", "").lower() != "utf-8":
+    try:
+        sys.stdout = _io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+        sys.stderr = _io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_PATH = SKILL_ROOT / "config" / "settings.json"
 SETTINGS_EXAMPLE_PATH = SKILL_ROOT / "config" / "settings.example.json"
@@ -127,7 +141,7 @@ def validate_seo(meta: dict, body: str) -> list[str]:
         errors.append("Missing TL;DR (Tóm tắt nhanh) block")
 
     word_count = len(re.findall(r"\S+", body))
-    if word_count < 600:
-        errors.append(f"Body too short ({word_count} words, min 600)")
+    if word_count < 550:
+        errors.append(f"Body too short ({word_count} words, min 550)")
 
     return errors

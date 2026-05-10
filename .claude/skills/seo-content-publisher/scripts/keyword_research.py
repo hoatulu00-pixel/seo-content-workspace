@@ -56,13 +56,31 @@ def related_and_paa(query: str) -> tuple[list[str], list[str]]:
 def research(topic: str) -> dict:
     log.info("Researching keywords for: %s", topic)
 
-    suggestions = retry(lambda: autocomplete(topic), label="autocomplete", attempts=2)
+    try:
+        suggestions = autocomplete(topic)
+    except Exception as e:  # noqa: BLE001
+        log.warning("autocomplete primary failed: %s", e)
+        suggestions = []
+
+    # Build variant queries — full topic + progressively shorter heads + question forms
+    words = topic.split()
+    variant_queries: list[str] = [
+        topic,
+        f"cách {topic}",
+        f"cách phối {topic}",
+        f"{topic} mặc với áo gì",
+    ]
+    for n in range(len(words) - 1, 1, -1):
+        variant_queries.append(" ".join(words[:n]))
+
     variants: list[str] = []
-    for prefix in [topic, f"cách {topic}", f"{topic} là gì", f"{topic} 2026"]:
+    for q in variant_queries:
         try:
-            variants.extend(autocomplete(prefix))
+            res = autocomplete(q)
+            if res:
+                variants.extend(res)
         except Exception as e:  # noqa: BLE001
-            log.warning("autocomplete variant failed: %s", e)
+            log.warning("autocomplete variant %r failed: %s", q, e)
 
     try:
         related, paa = related_and_paa(topic)
