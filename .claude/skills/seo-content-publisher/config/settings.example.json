@@ -1,5 +1,5 @@
 {
-  "service_account_path": "C:/Users/yingt/.claude/secrets/hoa-xuan-sa.json",
+  "oauth_client_secret_path": "C:/Users/yingt/.claude/secrets/hoa-xuan-oauth.json",
   "drive_folder_id": "PASTE_FOLDER_ID_FROM_DRIVE_URL",
   "tracker_sheet_id": "",
   "tracker_sheet_url": "",
@@ -10,6 +10,8 @@
   "blog_url_prefix": "https://resilient-expression-production-1149.up.railway.app/blog",
 
   "share_sheet_with_email": "hoatulu00@gmail.com",
+  "pexels_api_key": "PASTE_PEXELS_API_KEY_HERE",
+  "cloudinary_url": "PASTE_CLOUDINARY_URL_HERE",
 
   "category_map": {
     "how_to": null,

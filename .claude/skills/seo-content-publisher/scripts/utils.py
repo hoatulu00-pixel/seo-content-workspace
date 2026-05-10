@@ -87,6 +87,19 @@ def make_run_dir(slug: str) -> Path:
     return run_dir
 
 
+def rebuild_md(meta: dict, body: str) -> str:
+    fm_lines = ["---"]
+    for k, v in meta.items():
+        if isinstance(v, list):
+            inner = ", ".join(f'"{x}"' for x in v)
+            fm_lines.append(f"{k}: [{inner}]")
+        else:
+            v_str = str(v).replace('"', '\\"')
+            fm_lines.append(f'{k}: "{v_str}"')
+    fm_lines.append("---")
+    return "\n".join(fm_lines) + "\n\n" + body
+
+
 def parse_frontmatter(md: str) -> tuple[dict, str]:
     """Extract YAML-ish frontmatter between two `---` lines. Returns (meta, body)."""
     if not md.startswith("---"):

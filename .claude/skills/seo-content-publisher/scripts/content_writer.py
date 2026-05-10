@@ -5,12 +5,11 @@ prompts/writing_prompt.txt. This module:
 1. Builds the writing prompt to feed to the LLM
 2. Provides a deterministic fallback writer for offline runs
 3. Validates output against SEO/AEO checklist
+4. Normalizes Vietnamese capitalization on the final output
 """
 from __future__ import annotations
 
-from pathlib import Path
-
-from .utils import SKILL_ROOT, log, parse_frontmatter, validate_seo
+from .utils import SKILL_ROOT, parse_frontmatter, validate_seo
 
 PROMPTS_DIR = SKILL_ROOT / "assets" / "prompts"
 
@@ -29,10 +28,11 @@ def build_writing_prompt(outline: str, brief: dict, content_type: str) -> str:
 def fallback_article(brief: dict, outline: str, content_type: str) -> str:
     """Deterministic article when LLM unavailable. Quality lower but valid."""
     pk = brief["primary_keyword"]
+    pk_cap = pk.capitalize()
     questions = brief.get("questions", [])
-    title = f"{pk.capitalize()}: Hướng dẫn từ Hoa Xuân Fashion"
+    title = f"{pk_cap}: Hướng dẫn từ Hoa Xuân Fashion"
     excerpt = (
-        f"Khám phá cách chọn và phối {pk} chuẩn xu hướng cho phụ nữ Việt — "
+        f"Khám phá cách chọn và phối {pk} chuẩn xu hướng cho phụ nữ Việt - "
         f"hướng dẫn chi tiết từ stylist Hoa Xuân Fashion, áp dụng được ngay hôm nay."
     )
     excerpt = excerpt[:159]
@@ -50,9 +50,9 @@ secondary_keywords: [{', '.join(f'"{k}"' for k in brief.get('secondary_keywords'
 
 > **Tóm tắt nhanh:** Bài viết hướng dẫn chi tiết về {pk} dành cho phụ nữ Việt 22-40 tuổi yêu phong cách nữ tính. Bạn sẽ biết cách chọn, cách phối, cách bảo quản và những lưu ý quan trọng để luôn diện đẹp mỗi ngày.
 
-## {pk.capitalize()} là gì và tại sao đang được yêu thích?
+## {pk_cap} là gì và tại sao đang được yêu thích?
 
-**{pk.capitalize()}** là một trong những item đang được phụ nữ Việt yêu thích bậc nhất mùa này. Sự kết hợp giữa nét nữ tính cổ điển và xu hướng hiện đại khiến item này trở thành must-have trong tủ đồ.
+**{pk_cap}** là một trong những item đang được phụ nữ Việt yêu thích bậc nhất mùa này. Sự kết hợp giữa nét nữ tính cổ điển và xu hướng hiện đại khiến item này trở thành must-have trong tủ đồ.
 
 Theo khảo sát của Hoa Xuân Fashion, hơn 65% khách hàng nữ trong độ tuổi 22-40 sở hữu ít nhất một item dạng này. Lý do: dễ phối, hợp nhiều dịp, tôn dáng tốt.
 
@@ -60,17 +60,17 @@ Theo khảo sát của Hoa Xuân Fashion, hơn 65% khách hàng nữ trong độ
 
 Việc chọn đúng kiểu dáng giúp bạn tôn được điểm mạnh và che khéo điểm chưa hoàn hảo.
 
-- **Dáng người mảnh:** ưu tiên kiểu có chi tiết bèo, xếp ly, họa tiết hoa nhỏ để tăng độ đầy đặn.
-- **Dáng đồng hồ cát:** chọn kiểu ôm vừa, tôn vòng eo, họa tiết vừa.
-- **Dáng đầy đặn:** chọn kiểu form A, vải rủ, họa tiết hoa lớn theo chiều dọc.
+- **Dáng người mảnh:** Ưu tiên kiểu có chi tiết bèo, xếp ly, họa tiết hoa nhỏ để tăng độ đầy đặn.
+- **Dáng đồng hồ cát:** Chọn kiểu ôm vừa, tôn vòng eo, họa tiết vừa.
+- **Dáng đầy đặn:** Chọn kiểu form A, vải rủ, họa tiết hoa lớn theo chiều dọc.
 
 ## Top 5 công thức phối đồ với {pk}
 
-1. **{pk} + áo blouse trắng + giày sandal** — phong cách thanh lịch công sở.
-2. **{pk} + sweater pastel + ankle boot** — phong cách dạo phố mùa giao mùa.
-3. **{pk} + áo sơ mi linen + sneakers trắng** — phong cách năng động cuối tuần.
-4. **{pk} + áo crop top + giày cao gót mảnh** — phong cách party gọn gàng.
-5. **{pk} + áo len mỏng + giày bệt** — phong cách date dễ thương.
+1. **{pk_cap} + áo blouse trắng + giày sandal** - Phong cách thanh lịch công sở.
+2. **{pk_cap} + sweater pastel + ankle boot** - Phong cách dạo phố mùa giao mùa.
+3. **{pk_cap} + áo sơ mi linen + sneakers trắng** - Phong cách năng động cuối tuần.
+4. **{pk_cap} + áo crop top + giày cao gót mảnh** - Phong cách party gọn gàng.
+5. **{pk_cap} + áo len mỏng + giày bệt** - Phong cách date dễ thương.
 
 ## Mẹo bảo quản {pk} bền đẹp
 
@@ -83,9 +83,9 @@ Việc chọn đúng kiểu dáng giúp bạn tôn được điểm mạnh và c
 
 ## Câu hỏi thường gặp
 
-### {questions[0] if questions else f"{pk.capitalize()} hợp với mùa nào?"}
+### {questions[0] if questions else f"{pk_cap} hợp với mùa nào?"}
 
-{pk.capitalize()} phù hợp nhất vào mùa xuân và mùa thu — thời tiết mát, dễ kết hợp với layer khác. Mùa hè có thể chọn chất liệu mỏng, mùa đông layer thêm áo len hoặc khoác dạ.
+{pk_cap} phù hợp nhất vào mùa xuân và mùa thu -thời tiết mát, dễ kết hợp với layer khác. Mùa hè có thể chọn chất liệu mỏng, mùa đông layer thêm áo len hoặc khoác dạ.
 
 ### {questions[1] if len(questions) > 1 else f"Có nên đầu tư nhiều {pk} không?"}
 
@@ -97,7 +97,7 @@ Hoa Xuân Fashion tự hào mang đến các thiết kế chỉn chu, chất li�
 
 ## Lời kết
 
-{pk.capitalize()} là item linh hoạt mà mọi tủ đồ nữ đều nên có. Hãy bắt đầu từ một kiểu dáng cơ bản và xây dần phong cách riêng. Khám phá thêm tại [Hoa Xuân Fashion](/blog/category/phoi-do).
+{pk_cap} là item linh hoạt mà mọi tủ đồ nữ đều nên có. Hãy bắt đầu từ một kiểu dáng cơ bản và xây dần phong cách riêng. Khám phá thêm tại [Hoa Xuân Fashion](/blog/category/phoi-do).
 """
     return body
 

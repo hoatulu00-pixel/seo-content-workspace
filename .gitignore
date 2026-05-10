@@ -18,6 +18,11 @@ venv/
 outputs/runs/
 .claude/skills/seo-content-publisher/outputs/runs/
 
+# Conversations - gửi riêng, không push lên GitHub
+conversations/*.txt
+conversations/*.md
+!conversations/.gitkeep
+
 # OS
 .DS_Store
 Thumbs.db
