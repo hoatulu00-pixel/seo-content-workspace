@@ -1,0 +1,28 @@
+# Secrets - NEVER commit
+.claude/skills/seo-content-publisher/config/settings.json
+.claude/skills/seo-content-publisher/.cache/
+**/service_account*.json
+**/client_secrets*.json
+**/token*.json
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Outputs (giữ thư mục, không giữ runs)
+outputs/runs/
+.claude/skills/seo-content-publisher/outputs/runs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
